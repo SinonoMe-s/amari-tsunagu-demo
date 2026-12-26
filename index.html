@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>あまりをつなぐ</title><link rel="stylesheet" href="style.css"><script src="demo-data.js" defer></script><script src="app.js" defer></script></head>
+<body><header><div class="wrap top"><a class="brand" href="#home"><span aria-hidden="true">葉</span>あまりをつなぐ</a><nav aria-label="メイン"><a href="#home">探す</a><a id="cartLink" href="#cart">選択リスト</a><a id="accountLink" href="#account">マイページ</a><a class="primary" href="#post">出品する</a></nav></div></header>
+<main class="wrap"><p id="notice" role="status"></p>
+<section id="home"><div class="hero"><p class="location">地元の農作物を、地元で。</p><h1>近くの余りを、<br>おいしいうちに。</h1><div class="filters"><label>受け渡し地域<select id="region"></select></label><label>農作物を検索<input type="search" id="query" maxlength="100" placeholder="レンコン、米、コシヒカリなど"></label><label>品種<select id="variety"></select></label></div></div>
+<section id="urgentSection"><h2>受付終了が近い出品</h2><div id="urgent" class="grid"></div></section>
+<section id="weeklySection" hidden><h2>週間いいねランキング</h2><div class="grid" id="weekly"></div></section><h2 id="feedTitle">近くの新着</h2><div id="feed" class="grid"></div></section>
+<section id="detail" hidden></section><section id="provider" hidden></section>
+<section id="account" hidden><h1>マイページ</h1><p id="accountName">デモ利用者 · みどり農園</p><div id="sharedAccount" hidden><p>同じアカウントで出品と受取希望ができます。</p><div class="actions"><a class="button" href="#post">出品する</a><a class="button" href="#home">農作物を探す</a><a class="button" id="publicProfile">公開プロフィールを見る</a><button id="editProfile" type="button">プロフィールを編集</button></div>
+<form id="profileForm" class="panel" hidden><h2>プロフィール編集</h2><div class="fields"><label>公開する表示名<input name="name" maxlength="60" required></label><label>自己紹介（公開・任意）<textarea name="bio" maxlength="300" rows="3"></textarea></label><label>連絡先（任意）<input name="contact" maxlength="120" placeholder="メールアドレスや電話番号"></label></div>
+<p>連絡先は、提供元が「対応できる」と返答した取引の相手にだけ表示されます。</p><p id="profileError" role="alert"></p><div class="actions"><button class="primary">保存する</button><button id="cancelProfile" type="button">閉じる</button></div></form><button id="logout" type="button">ログアウト</button><h2>通知</h2><button id="seen" type="button" hidden>既読にする</button><div id="notificationList"></div><h2>届いた取引希望</h2><div id="incoming"></div></div><div id="personalHistory" hidden><h2>いいねした出品</h2><div id="likedListings" class="grid"></div>
+<h2>閲覧履歴</h2><button type="button" data-clear-history="view">閲覧履歴を消去</button><div id="viewHistory" class="grid"></div>
+<h2>検索履歴</h2><button type="button" data-clear-history="search">検索履歴を消去</button><div id="searchHistory"></div></div><h2>自分の出品</h2><div id="own" class="grid"></div><h2>受取希望の履歴</h2><div id="history"></div></section>
+<section id="post" hidden><h1>農作物を出品する</h1><form id="postForm" class="panel"><div class="fields">
+<label>写真<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required></label>
+<label>品目<select name="crop" required><option>レンコン</option><option>米</option><option>にんじん</option><option>キャベツ</option></select></label>
+<label>品種（任意）<input name="variety" maxlength="40" placeholder="例：コシヒカリ"></label>
+<label>数量（kg）<input name="kg" type="number" min="0.1" max="10000" step="0.1" required></label>
+<label>受け渡し地域<select name="region" required></select></label>
+<label>受付期限<input type="date" name="deadline" required></label>
+<label>状態の説明（任意）<input name="condition" maxlength="120" placeholder="例：形が不ぞろい"></label>
+<label>保存メモ（任意）<input name="storage" maxlength="120" placeholder="例：冷蔵で保管中"></label>
+<label>価格（円/kg、無償の場合は0）<input name="price" type="number" min="0" max="1000000" step="1" required value="0"></label>
+<label>送料（円、未定の場合は空欄）<input name="fee" type="number" min="0" max="1000000" step="1"></label>
+<label>受け渡し日時の目安（任意）<input name="timing" maxlength="120" placeholder="例：平日16時以降"></label>
+<fieldset><legend>対応できる受け渡し方法</legend><label class="check"><input type="checkbox" name="method" value="pickup" checked>店頭・現地引取</label><label class="check"><input type="checkbox" name="method" value="shipping">発送</label></fieldset>
+</div><img id="preview" alt="選んだ出品写真" hidden><p id="postError" role="alert"></p><button class="primary">出品を登録する</button></form></section>
+<section id="cart" hidden><h1>選択リスト</h1>
+<p id="cartEmpty" class="empty">選択した出品はありません。<a href="#home">出品を探す</a></p>
+<form id="cartForm" hidden><div id="cartRows"></div><p id="cartSummary" class="panel" aria-live="polite"></p>
+<label>用途（任意）<input name="purpose" maxlength="120" placeholder="例：大学の調理実習"></label>
+<div class="actions"><a class="button" href="#home">出品を探す</a><button class="primary" id="reviewButton">取引内容を確認する</button></div></form>
+<div id="cartReview" hidden><h2 id="reviewTitle" tabindex="-1">取引前の確認</h2><p id="reviewSummary" class="panel"></p><div id="reviewRows"></div>
+<p id="reviewNotice">デモの記録です。提供元への連絡や支払いは発生しません。</p>
+<div class="actions"><button type="button" id="changeCart">内容を変更する</button><button type="button" class="primary" id="commitCart">取引希望を記録する</button></div></div></section>
+<section id="login" hidden><h1 id="authTitle"></h1><button id="showLogin" type="button"></button><button id="showSignup" type="button"></button><form id="authForm"><label id="nameLabel"><input id="signupName"></label><input id="authPassword"><p id="authProgress"></p><p id="authError"></p><button id="authSubmit"></button></form></section>
+</main><footer id="modeNotice" class="wrap">審査用デモ · 架空データで操作を確認できます。出品と取引希望の記録はこのブラウザ内に保存されます。</footer>
+</body></html>
